@@ -18,6 +18,10 @@ double CalcMedian(double a, double b, double c);
 int CalcKilkist(int A, int B, int C); 
 //обчислення площи незайнятої частини прямокутника
 int CalcPloshad(int A, int B, int C);
+//введення вхідних значень з консолі з перевіркою їх на коректність
+bool InputNum(int &A);
+//виведення результату в консоль
+void PrintRes(int kil, int S);
 
 int main() {
   int menu;
@@ -60,14 +64,11 @@ void task_Proc49() {
 void task_Int29() {
   int A, B, C;
   cout << "************* Integer 29 *****************\n";
-  cout << "Integer number:\n";
-  cin >> A;
-  cin >> B;
-  cin >> C;
+  if (!InputNum(A) || !InputNum(B) || !InputNum(C))
+    return;
   int kil = CalcKilkist(A, B, C);
   int S = CalcPloshad( A, B, C);
-  cout << "Кількість квадратів = " << kil << endl;
-  cout << "Площа незайнятої частини прямокутника = " << S << endl;
+  PrintRes(kil, S);
 }
 //перевірка чи є ступенем числа 5
 bool IsPower5(int K) {
@@ -85,4 +86,21 @@ int CalcKilkist(int A, int B, int C) {
 //обчислення площи незайнятої частини прямокутника
 int CalcPloshad(int A, int B, int C) {
   return (A * B) - CalcKilkist(A, B, C) * (C * C);
+}
+bool InputNum(int &A) {
+    cout << "Integer number:\n";
+    cin >> A;
+    if (cin.fail()) {
+         cout << "ERROR";
+         return false; 
+    }
+    if (A < 0) {
+         cout << "ERROR";
+         return false; 
+    }
+    return true;
+}
+void PrintRes(int kil, int S) {
+    cout << "Кількість квадратів = " << kil << endl;
+    cout << "Площа незайнятої частини прямокутника = " << S << endl;   
 }
